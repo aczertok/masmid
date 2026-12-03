@@ -20,6 +20,16 @@ const NER_LINES = {
  ]
 };
 const _nerTapCount={home:0,feedback:0,finish:0};
+const SIFRI_MOVES=["wave","pageflip","dance","peek","highfive"];
+function sifriPlay(host,move){
+ if(!host)return;
+ for(const m of SIFRI_MOVES.concat(["cheer","think"]))host.classList.remove("sifri-perform-"+m);
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)return;
+ void host.offsetWidth;
+ host.classList.add("sifri-perform-"+move);
+}
+let _sifriCorrectCount=0;
+
 function nerButton(kind,mood){
  const safe=NER_LINES[kind]?kind:"home";
  return `<div class="ner-interactive ner-${safe}">
@@ -36,6 +46,8 @@ document.addEventListener("click",e=>{
  if(kind==="home"){const copy=box.closest(".masmid-coach")?.querySelector(".masmid-coach-copy");if(copy&&text.parentElement!==copy)copy.appendChild(text)}
  const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
  btn.innerHTML=ner(entry[0])+'<span class="ner-touch-hint" aria-hidden="true">✦</span>';
+ const move=SIFRI_MOVES[(_nerTapCount[kind]-1)%SIFRI_MOVES.length];
+ sifriPlay(box,move);
  box.classList.remove("ner-reacting");
  if(!reduce){void box.offsetWidth;box.classList.add("ner-reacting");}
  text.textContent=typeof T==="function"?T(entry[1]):entry[1];
@@ -65,8 +77,9 @@ function nerCompanionReact(mood,message,action){
  const character=dock.querySelector(".ner-companion-character"),bubble=dock.querySelector(".ner-companion-bubble");
  if(!character||!bubble)return;
  character.innerHTML=ner(mood||"happy");
- dock.classList.remove("ner-perform-cheer","ner-perform-think","ner-perform-highfive","ner-perform-wave");
+ dock.classList.remove("ner-perform-cheer","ner-perform-think","ner-perform-highfive","ner-perform-wave","ner-perform-dance","ner-perform-pageflip","ner-perform-peek");
  const motion=action||(mood==="cheer"?"cheer":mood==="think"?"think":"wave");
+ sifriPlay(dock,motion);
  if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){void dock.offsetWidth;dock.classList.add("ner-perform-"+motion)}
  bubble.textContent=message?(typeof T==="function"?T(message):message):"";
  clearTimeout(_nerCompanionTimer);
@@ -83,8 +96,10 @@ function nerCompanionStep(step){
  }
 }
 function nerCompanionAnswer(correct){
- nerCompanionReact(correct?"cheer":"think",correct?"Yasher koach! That was terrific!":"Almost! Let's learn from this one.",correct?"cheer":"think");
+ const moves=["cheer","pageflip","dance","highfive"];
+ const move=correct?moves[_sifriCorrectCount++%moves.length]:"think";
+ nerCompanionReact(correct?"cheer":"think",correct?"Yasher koach! That was terrific!":"Almost! Let's learn from this one.",move);
 }
 function nerCompanionFinish(passed){
- nerCompanionReact(passed?"cheer":"think",passed?"You did it! Yasher koach!":"You can try again. I'll be cheering!",passed?"cheer":"think");
+ nerCompanionReact(passed?"cheer":"think",passed?"You did it! Yasher koach!":"You can try again. I'll be cheering!",passed?"dance":"think");
 }

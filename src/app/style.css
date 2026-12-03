@@ -680,3 +680,61 @@ input[type=text],input[type=email],input[type=password]{border:2px solid var(--l
 .shul-shortcut-copy small{font-size:12px;line-height:1.35;color:#41628B}
 .shul-shortcut-go{flex:0 0 auto;min-width:96px;padding:10px 12px;font-size:12px;white-space:nowrap}
 @media(max-width:390px){.shul-shortcut{padding:10px;gap:9px}.shul-shortcut-icon{width:40px;height:40px;font-size:23px}.shul-shortcut-copy b{font-size:14px}.shul-shortcut-copy small{font-size:11px}.shul-shortcut-go{min-width:auto;padding:9px 10px;font-size:11px}}
+
+/* Calm, straightforward Home: four primary destinations, optional extras. */
+.home .h-quick{margin-bottom:0}
+.home .h-more{border:2px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.home .h-more summary{list-style:none;cursor:pointer;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:13px;color:var(--tech)}
+.home .h-more summary::-webkit-details-marker{display:none}
+.home .h-more summary span{font-size:23px;line-height:1;transition:transform .2s}
+.home .h-more[open] summary span{transform:rotate(180deg)}
+.home .h-more summary:focus-visible{outline:3px solid var(--tech);outline-offset:-3px}
+.home .h-more .h-secondary{padding:0 10px 10px}
+.home .h-more .h-tile{min-height:77px}
+.home .masmid-coach{margin:0}
+.home .h-cont .h-cb .btn:first-child{font-weight:800;font-size:15px}
+.home .shul-shortcut{margin:0}
+@media(max-width:390px){.home .h-more summary{font-size:12px}.home .h-quick .h-tile{min-height:80px}}
+
+/* Sifri's actual character choreography. Each tap can perform a different move. */
+.sifri-flipping-page{opacity:0;transform-origin:111px 83px;transform:scaleX(.04)}
+.sifri-perform-pageflip .sifri-flipping-page{animation:sifriTurnPage 1.05s ease-in-out both}
+.sifri-perform-pageflip .sifri-book{animation:sifriBookOpen 1.05s ease-in-out both}
+.sifri-perform-pageflip .sifri-bookmark{animation:sifriBookmarkFlip 1s ease-out both}
+.sifri-perform-dance .sifri{animation:sifriHappyDance 1.15s cubic-bezier(.3,.7,.3,1) both}
+.sifri-perform-dance .sifri-feet{animation:sifriDanceFeet .38s ease-in-out 3 alternate}
+.sifri-perform-dance .sifri-arms{animation:sifriDanceArms .3s ease-in-out 4 alternate}
+.sifri-perform-wave .sifri-arms{animation:sifriBigWave .28s ease-in-out 4 alternate}
+.sifri-perform-wave .sifri-bookmark{animation:sifriBookmarkFlip .8s ease-out both}
+.sifri-perform-peek .sifri{animation:sifriPeek 1.3s ease-in-out both}
+.sifri-perform-peek .sifri-eyes{animation:sifriPeekEyes 1.1s ease-in-out both}
+.sifri-perform-highfive .sifri{animation:sifriJumpFive .75s cubic-bezier(.2,.85,.3,1) both}
+.sifri-perform-highfive .sifri-arms{animation:sifriBigWave .22s ease-in-out 3 alternate}
+.sifri-perform-cheer .sifri{animation:sifriCheerLeap .85s ease-in-out both}
+.sifri-perform-cheer .sifri-feet{animation:sifriDanceFeet .3s ease-in-out 3 alternate}
+.sifri-perform-think .sifri{animation:sifriHeadTilt 1s ease-in-out both}
+.endwrap .sifri-cheer{animation:sifriCelebrationHop 1.3s ease-in-out infinite alternate}
+@keyframes sifriTurnPage{0%,100%{opacity:0;transform:scaleX(.04) rotateY(0)}20%{opacity:1;transform:scaleX(1)}56%{opacity:1;transform:scaleX(-.85)}80%{opacity:1;transform:scaleX(.45)}}
+@keyframes sifriBookOpen{0%,100%{transform:rotate(0)}28%{transform:rotate(-7deg)}65%{transform:rotate(8deg)}}
+@keyframes sifriBookmarkFlip{0%,100%{transform:rotate(-6deg)}33%{transform:rotate(25deg)}70%{transform:rotate(-20deg)}}
+@keyframes sifriHappyDance{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-14deg) translateY(-12px)}40%{transform:rotate(12deg) translateY(0)}60%{transform:rotate(-10deg) translateY(-15px)}80%{transform:rotate(10deg) translateY(0)}}
+@keyframes sifriDanceFeet{from{transform:rotate(-13deg)}to{transform:rotate(14deg)}}
+@keyframes sifriDanceArms{from{transform:rotate(-15deg)}to{transform:rotate(16deg)}}
+@keyframes sifriBigWave{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}
+@keyframes sifriPeek{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-9px) rotate(-12deg)}45%{transform:translateX(8px) rotate(9deg)}75%{transform:translateX(-5px) rotate(-8deg)}}
+@keyframes sifriPeekEyes{0%,100%{transform:translateX(0)}35%{transform:translateX(3px)}65%{transform:translateX(-3px)}}
+@keyframes sifriJumpFive{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-19px) rotate(-12deg) scale(1.17)}72%{transform:translateY(-4px) rotate(7deg)}}
+@keyframes sifriCheerLeap{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-22px) rotate(-12deg) scale(1.1)}65%{transform:translateY(-6px) rotate(9deg)}}
+@keyframes sifriHeadTilt{0%,100%{transform:rotate(0)}35%,70%{transform:rotate(-13deg) translateY(3px)}}
+@keyframes sifriCelebrationHop{0%,100%{transform:rotate(-5deg) translateY(-4px)}50%{transform:rotate(6deg) translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){
+ .sifri-perform-pageflip .sifri-flipping-page,.sifri-perform-pageflip .sifri-book,
+ .sifri-perform-pageflip .sifri-bookmark,.sifri-perform-dance .sifri,
+ .sifri-perform-dance .sifri-feet,.sifri-perform-dance .sifri-arms,
+ .sifri-perform-wave .sifri-arms,.sifri-perform-wave .sifri-bookmark,
+ .sifri-perform-peek .sifri,.sifri-perform-peek .sifri-eyes,
+ .sifri-perform-highfive .sifri,.sifri-perform-highfive .sifri-arms,
+ .sifri-perform-cheer .sifri,.sifri-perform-cheer .sifri-feet,
+ .sifri-perform-think .sifri,.endwrap .sifri-cheer{animation:none!important}
+ .home .h-more summary span{transition:none}
+}

@@ -50,3 +50,9 @@ Object.assign(PT_UI,{
  "Enter your learning room":"Entre na sua sala de estudos",
  "This learning room is not available yet.":"Esta sala de estudos ainda não está disponível."
 });
+
+/* Simplified Home navigation */
+Object.assign(PT_UI,{
+ "Quick access":"Acesso rápido",
+ "More places to explore":"Mais lugares para explorar"
+});
