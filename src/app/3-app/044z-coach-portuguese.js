@@ -40,3 +40,13 @@ Object.assign(PT_UI,{
  "Almost! Let's learn from this one.":"Quase! Vamos aprender com essa resposta.",
  "You can try again. I'll be cheering!":"Você pode tentar de novo. Estou torcendo por você!"
 });
+
+/* Direct Shul entrance */
+Object.assign(PT_UI,{
+ "Go to the Shul":"Ir para o Beis Midrash",
+ "Visit your learning room directly — no World or map required.":"Entre diretamente na sua sala de estudos, sem precisar passar pelo Mundo ou mapa.",
+ "Enter Shul →":"Entrar →",
+ "Shul":"Beis Midrash",
+ "Enter your learning room":"Entre na sua sala de estudos",
+ "This learning room is not available yet.":"Esta sala de estudos ainda não está disponível."
+});

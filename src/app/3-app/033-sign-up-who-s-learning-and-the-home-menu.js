@@ -74,10 +74,12 @@ function homeView(){const lv=levelOf(S.xp),st=streakInfo(),tx=S.daily[today()]||
  ${nn?`<section class="h-cont row" style="--c:${(SUBJECTS.find(s=>s.id===cc.id)||{}).c||"var(--blue)"}">
   <div class="h-ct"><span class="h-ic"><svg viewBox="0 0 64 64" aria-hidden="true">${SUBJ_ART[cc.id]||""}</svg></span><small>${coursePct(cc)>0?"Continue":"Start"} · ${esc(cc.chip.t)}</small><h2>${esc(nn.lesson?nn.lesson.title:nn.title)}</h2><p>${esc(cc.units[nx.ui].unit.t)} · ${Math.round(coursePct(cc)*100)}% of the course</p>
   <div class="h-cb"><button class="btn" id="hGo">${coursePct(cc)>0?"Continue":"Start"}</button><button class="btn ghost" data-hpath="${cc.id}">See the path</button></div></div></section>`:""}
+ <section class="shul-shortcut"><div class="shul-shortcut-icon" aria-hidden="true">🏛️</div><div class="shul-shortcut-copy"><b>Go to the Shul</b><small>Visit your learning room directly — no World or map required.</small></div><button class="btn shul-shortcut-go" id="hShul" type="button">Enter Shul →</button></section>
  <h2 class="h-sec">Explore</h2>
  <div class="h-tiles">
   <button class="h-tile" data-index><span>📑</span><b>Index</b><small>Jump to any sefer, perek or siman</small></button>
   <button class="h-tile" id="hGames"><span>🎮</span><b>Games</b><small>Play with what you learned</small></button>
+  <button class="h-tile" id="hShulTile"><span>🏛️</span><b>Shul</b><small>Enter your learning room</small></button>
   <button class="h-tile" id="hWorld"><span>🌍</span><b>The whole world</b><small>Every subject as a continent</small></button>
   <button class="h-tile" id="hMap"><span>🗺️</span><b>Map</b><small>${esc(ZEDATA[cc.id]?ZEDATA[cc.id].t:cc.chip.t)}</small></button>
   <button class="h-tile" data-go="town"><span>🏘️</span><b>My town</b><small>Build with what you learn</small></button>
@@ -100,7 +102,7 @@ function homeView(){const lv=levelOf(S.xp),st=streakInfo(),tx=S.daily[today()]||
 function bindHome(){const go=$("#hGo");if(go)go.onclick=()=>{const cc=COURSES[S.course];setCourse(cc.id);const nx=courseNext(cc);if(nx)openNode(nx.ui,nx.i)};
  document.querySelectorAll("[data-hpath]").forEach(b=>b.onclick=()=>{S.course=b.dataset.hpath;save();tab="learn";render();scrollTo(0,0)});
  document.querySelectorAll("[data-hsubj]").forEach(b=>b.onclick=()=>{const id=b.dataset.hsubj,s=SUBJECTS.find(x=>x.id===id);if(!(s.live&&COURSES[id])){subjectSheet(id);return}S.course=id;save();tab="learn";render();scrollTo(0,0)});
- $("#hWorld").onclick=globeView;const hg=$("#hGames");if(hg)hg.onclick=()=>gamesSheet();$("#hMap").onclick=()=>{setCourse(S.course);shasMap()};$("#hTogether").onclick=()=>communitySheet();
+ $("#hShul").onclick=visitShul;$("#hShulTile").onclick=visitShul;$("#hWorld").onclick=globeView;const hg=$("#hGames");if(hg)hg.onclick=()=>gamesSheet();$("#hMap").onclick=()=>{setCourse(S.course);shasMap()};$("#hTogether").onclick=()=>communitySheet();
  $("#hAvatar").onclick=avatarStudio;$("#hProfile").onclick=()=>profileSheet();$("#hSettings").onclick=settingsSheet;
  $("#hWho").onclick=()=>Object.keys(ACC.profiles).length>1?whoSheet():signUp("add")}
 (()=>{const st=document.createElement("style");st.textContent=`
