@@ -55,6 +55,8 @@ function sifri(mood="happy",cls=""){
  '<ellipse cx="48" cy="96" rx="9" ry="5" fill="#FF9EAC" opacity=".37"/><ellipse cx="103" cy="96" rx="9" ry="5" fill="#FF9EAC" opacity=".37"/>'+
  '<g stroke="#203466" stroke-width="3.1" stroke-linecap="round" fill="none">'+brows+'</g>'+eyes+mouth+
  '<g class="sifri-book-icon" fill="none" stroke="#FFE27F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M66 115q8-4 14 1q6-5 14-1v11q-9-2-14 3q-5-5-14-3z"/><path d="M80 116v13"/></g>'+
+ // The small cream-colored page animates outward for Sifri's page-flip reactions.
+ '<g class="sifri-flipping-page"><path d="M111 40q14-5 23 3v76q-10 9-23 4z" fill="#FFF7DD" stroke="#D7A64E" stroke-width="2"/><path d="M117 50h11M117 57h11M117 64h11M117 71h11M117 78h11" fill="none" stroke="#DDC49A" stroke-width="1.3" stroke-linecap="round"/></g>'+
  '</g></svg>';
 }
 function ner(mood="happy",cls=""){return sifri(mood,cls)}
