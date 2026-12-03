@@ -671,3 +671,12 @@ input[type=text],input[type=email],input[type=password]{border:2px solid var(--l
  .sifri .sifri-bookmark,.sifri .sifri-glow,.sifri .sifri-eyes,
  .sifri .sifri-book,.sifri .sifri-feet,.sifri .sifri-arms,.sifri .sifri-sparkles{animation:none!important}
 }
+
+/* Direct Shul entrance: the primary shortcut on home. */
+.shul-shortcut{display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid #B8D4FA;border-radius:20px;background:linear-gradient(120deg,#E9F4FF,#F7FBFF);box-shadow:0 4px 0 rgba(43,99,185,.1)}
+.shul-shortcut-icon{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#D7E8FF;font-size:27px}
+.shul-shortcut-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.shul-shortcut-copy b{font-size:16px;line-height:1.2;color:#153E7D}
+.shul-shortcut-copy small{font-size:12px;line-height:1.35;color:#41628B}
+.shul-shortcut-go{flex:0 0 auto;min-width:96px;padding:10px 12px;font-size:12px;white-space:nowrap}
+@media(max-width:390px){.shul-shortcut{padding:10px;gap:9px}.shul-shortcut-icon{width:40px;height:40px;font-size:23px}.shul-shortcut-copy b{font-size:14px}.shul-shortcut-copy small{font-size:11px}.shul-shortcut-go{min-width:auto;padding:9px 10px;font-size:11px}}
