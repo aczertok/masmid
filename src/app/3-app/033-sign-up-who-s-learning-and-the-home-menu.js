@@ -74,21 +74,6 @@ function homeView(){const lv=levelOf(S.xp),st=streakInfo(),tx=S.daily[today()]||
  ${nn?`<section class="h-cont row" style="--c:${(SUBJECTS.find(s=>s.id===cc.id)||{}).c||"var(--blue)"}">
   <div class="h-ct"><span class="h-ic"><svg viewBox="0 0 64 64" aria-hidden="true">${SUBJ_ART[cc.id]||""}</svg></span><small>${coursePct(cc)>0?"Continue":"Start"} · ${esc(cc.chip.t)}</small><h2>${esc(nn.lesson?nn.lesson.title:nn.title)}</h2><p>${esc(cc.units[nx.ui].unit.t)} · ${Math.round(coursePct(cc)*100)}% of the course</p>
   <div class="h-cb"><button class="btn" id="hGo">${coursePct(cc)>0?"Continue":"Start"}</button><button class="btn ghost" data-hpath="${cc.id}">See the path</button></div></div></section>`:""}
- <section class="shul-shortcut"><div class="shul-shortcut-icon" aria-hidden="true">🏛️</div><div class="shul-shortcut-copy"><b>Go to the Shul</b><small>Visit your learning room directly — no World or map required.</small></div><button class="btn shul-shortcut-go" id="hShul" type="button">Enter Shul →</button></section>
- <h2 class="h-sec">Explore</h2>
- <div class="h-tiles">
-  <button class="h-tile" data-index><span>📑</span><b>Index</b><small>Jump to any sefer, perek or siman</small></button>
-  <button class="h-tile" id="hGames"><span>🎮</span><b>Games</b><small>Play with what you learned</small></button>
-  <button class="h-tile" id="hShulTile"><span>🏛️</span><b>Shul</b><small>Enter your learning room</small></button>
-  <button class="h-tile" id="hWorld"><span>🌍</span><b>The whole world</b><small>Every subject as a continent</small></button>
-  <button class="h-tile" id="hMap"><span>🗺️</span><b>Map</b><small>${esc(ZEDATA[cc.id]?ZEDATA[cc.id].t:cc.chip.t)}</small></button>
-  <button class="h-tile" data-go="town"><span>🏘️</span><b>My town</b><small>Build with what you learn</small></button>
-  <button class="h-tile" data-go="progress"><span>📊</span><b>Progress</b><small>Badges, streaks, siyumim</small></button>
-  <button class="h-tile" id="hTogether"><span>👥</span><b>Learners</b><small>${(n=>n?`${n} learning now`:"See others, high five")(socAll().filter(p=>p.online).length)}</small></button>
-  <button class="h-tile" id="hAvatar"><span>🧑</span><b>My avatar</b><small>Unlock new looks</small></button>
-  <button class="h-tile" id="hWho"><span>👪</span><b>Profiles</b><small>${Object.keys(ACC.profiles).length>1?Object.keys(ACC.profiles).length+" on this account":"Add someone in your family"}</small></button>
-  <button class="h-tile" id="hSettings"><span>⚙️</span><b>Settings</b><small>Goal, calendar, backup</small></button>
- </div>
  <section class="masmid-coach" aria-label="Your learning buddy">
   <div class="masmid-coach-art">${nerButton("home",pct>=1?"cheer":"happy")}</div>
   <div class="masmid-coach-copy">
@@ -98,7 +83,27 @@ function homeView(){const lv=levelOf(S.xp),st=streakInfo(),tx=S.daily[today()]||
    <div class="masmid-quest"><span aria-hidden="true">✦</span><div><b>Today's mission</b><small>${pct>=1?"Mission complete!":Math.max(0,goal-tx)+" XP until your goal"}</small></div><span class="masmid-quest-pct">${Math.round(pct*100)}%</span></div>
    <div class="masmid-quest-track" role="progressbar" aria-label="Daily learning goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct*100)}"><i style="width:${Math.round(pct*100)}%"></i></div>
   </div>
- </section></main>`}
+ </section>
+ <section class="shul-shortcut"><div class="shul-shortcut-icon" aria-hidden="true">🏛️</div><div class="shul-shortcut-copy"><b>Go to the Shul</b><small>Visit your learning room directly — no World or map required.</small></div><button class="btn shul-shortcut-go" id="hShul" type="button">Enter Shul →</button></section>
+ <h2 class="h-sec">Quick access</h2>
+ <div class="h-tiles h-quick">
+  <button class="h-tile" data-index><span>📑</span><b>Index</b><small>Jump to any sefer, perek or siman</small></button>
+  <button class="h-tile" id="hGames"><span>🎮</span><b>Games</b><small>Play with what you learned</small></button>
+  <button class="h-tile" id="hMap"><span>🗺️</span><b>Map</b><small>${esc(ZEDATA[cc.id]?ZEDATA[cc.id].t:cc.chip.t)}</small></button>
+  <button class="h-tile" id="hTogether"><span>👥</span><b>Learners</b><small>${(n=>n?`${n} learning now`:"See others, high five")(socAll().filter(p=>p.online).length)}</small></button>
+ </div>
+ <details class="h-more"><summary>More places to explore <span aria-hidden="true">⌄</span></summary>
+  <div class="h-tiles h-secondary">
+  <button class="h-tile" id="hShulTile"><span>🏛️</span><b>Shul</b><small>Enter your learning room</small></button>
+  <button class="h-tile" id="hWorld"><span>🌍</span><b>The whole world</b><small>Every subject as a continent</small></button>
+  <button class="h-tile" data-go="town"><span>🏘️</span><b>My town</b><small>Build with what you learn</small></button>
+  <button class="h-tile" data-go="progress"><span>📊</span><b>Progress</b><small>Badges, streaks, siyumim</small></button>
+  <button class="h-tile" id="hAvatar"><span>🧑</span><b>My avatar</b><small>Unlock new looks</small></button>
+  <button class="h-tile" id="hWho"><span>👪</span><b>Profiles</b><small>${Object.keys(ACC.profiles).length>1?Object.keys(ACC.profiles).length+" on this account":"Add someone in your family"}</small></button>
+  <button class="h-tile" id="hSettings"><span>⚙️</span><b>Settings</b><small>Goal, calendar, backup</small></button>
+  </div>
+ </details>
+</main>`}
 function bindHome(){const go=$("#hGo");if(go)go.onclick=()=>{const cc=COURSES[S.course];setCourse(cc.id);const nx=courseNext(cc);if(nx)openNode(nx.ui,nx.i)};
  document.querySelectorAll("[data-hpath]").forEach(b=>b.onclick=()=>{S.course=b.dataset.hpath;save();tab="learn";render();scrollTo(0,0)});
  document.querySelectorAll("[data-hsubj]").forEach(b=>b.onclick=()=>{const id=b.dataset.hsubj,s=SUBJECTS.find(x=>x.id===id);if(!(s.live&&COURSES[id])){subjectSheet(id);return}S.course=id;save();tab="learn";render();scrollTo(0,0)});
